@@ -14,6 +14,7 @@ class AdminController extends Controller
         $totalMurid = User::where('role', 'murid')->count();
         $totalMapel = MataPelajaran::count();
         $totalKelas = Kelas::count();
-        return view('admin.dashboard', compact('totalGuru', 'totalMurid', 'totalKelas', 'totalMapel'));
+        $totalUjian = \App\Models\Ujian::count();
+        return view('admin.dashboard', compact('totalGuru', 'totalMurid', 'totalKelas', 'totalMapel', 'totalUjian'));
     }
 }

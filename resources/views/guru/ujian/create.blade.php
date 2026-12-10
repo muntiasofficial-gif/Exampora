@@ -37,9 +37,7 @@
                 </div>
                 <div class="mb-3">
                     <label for="" class="form-label fw-semibold">Deskripsi</label>
-                    <textarea name="deskripsi" id="" rows="3" class="form-control" placeholder="Masukan deskripsi">
-                        {{ old('deskripsi') }}
-                    </textarea>
+                    <textarea name="deskripsi" id="" rows="3" class="form-control" placeholder="Masukan deskripsi">{{ old('deskripsi') }}</textarea>
                 </div>
                 <div class="row">
                     <div class="col-md-6 mb-3">

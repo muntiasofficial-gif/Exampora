@@ -32,6 +32,20 @@
                 @enderror
             </div>
             <div class="mb-3">
+                <label for="" class="form-label fw-semibold">Kelas</label>
+                <select name="kelas_id" id="" class="form-select @error('kelas_id') is-invalid @enderror">
+                    <option value="">-- Pilih Kelas --</option>
+                    @foreach ($kelas as $item)
+                        <option value="{{ $item->id }}" {{ old('kelas_id') == $item->id ? 'selected' : '' }}>
+                            {{ $item->tingkat }} {{ $item->nama_kelas }}
+                        </option>
+                    @endforeach
+                </select>
+                @error('kelas_id')
+                    <div class="invalid-feedback">{{ $message }}</div>
+                @enderror
+            </div>
+            <div class="mb-3">
                 <label class="form-label fw-semibold">Password</label>
                 <input type="password" name="password"
                     class="form-control @error('password') is-invalid @enderror"

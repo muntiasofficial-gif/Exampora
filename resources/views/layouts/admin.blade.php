@@ -34,7 +34,7 @@
             font-weight: 700;
             color: #2563eb;
             margin-bottom: 40px;
-            padding-left: 35px;
+            padding-left: 20px;
         }
 
         .menu-title {
@@ -94,6 +94,66 @@
             align-items: center;
         }
 
+        .admin-notification {
+            position: fixed;
+            top: 25px;
+            right: 25px;
+            z-index: 9999;
+            min-width: 300px;
+            max-width: 380px;
+            background: #ffffff;
+            border: 1px solid #d1fae5;
+            border-left: 4px solid #16e34a;
+            border-radius: 12px;
+            padding: 15px 18px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: notificationSlide 0.35s ease;
+        }
+
+        .admin-notification .notification-icon {
+            color: #16a34a;
+            font-size: 22px;
+        }
+
+        .admin-notification .notification-message {
+            flex: 1;
+            font-size: 13px;
+            font-weight: 500;
+            color: #334155;
+        }
+
+        .admin-notification .notification-close {
+            border: none;
+            background: transparent;
+            color: #94a3b8;
+            font-size: 17px;
+            cursor: pointer;
+        }
+
+        @keyframes .notificationSlide {
+            form {
+                opacity: 0;
+                transform: translateY(-12px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media(max-width: 576px) {
+            .admin-notification {
+                top: 15px;
+                right: 15px;
+                left: 15px;
+                min-width: auto;
+                max-width: none;
+            }
+        }
+
         @media(max-width: 768px) {
             .sidebar {
                 width: 100%;
@@ -111,7 +171,8 @@
 </head>
 <body>
     <aside class="sidebar">
-        <div class="brand">Exampora</div>
+        <div class="brand">
+            <i class="bi bi-mortarboard-fill"></i> Exampora</div>
         <div class="menu-title">- MAIN MENU -</div>
         <a href="{{ route('admin.dashboard') }}"
            class="menu-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
@@ -159,8 +220,37 @@
         </div> --}} 
         @yield('content')
     </main>
-    
+     @if (session('success'))
+        <div class="admin-notification" id="adminNotification">
+            <i class="bi bi-check-circle-fill notification-icon"></i>
+            <div class="notification-message">{{ session('success') }}</div>
+            <button type="button" class="notification-close"
+                onclick="closeAdminNotification()">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+    @endif
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+    </script>
+        <script>
+        function closeAdminNotification() {
+            const notification = document.getElementById('adminNotification');
+            if (notification) {
+                notification.style.transition = 'opacity 0.3s ease';
+                notification.style.opacity = '0';
+                setTimeout(() => {
+                    notification.remove();
+                }, 300);
+            }
+        }
+        document.addEventListener('DOMContentLoaded', function() {
+            const notification = document.getElementById('adminNotification');
+            if (notification) {
+                setTimeout(() => {
+                    closeAdminNotification();
+                }, 3000);
+            }
+        });
     </script>
     @yield('scripts')
 </body>

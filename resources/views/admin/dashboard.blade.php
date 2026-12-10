@@ -96,7 +96,7 @@
     <div class="col">
         <div class="stat-card">
             <div class="stat-label">TOTAL UJIAN</div>
-            <div class="stat-number text-danger">0</div>
+            <div class="stat-number text-danger">{{ $totalUjian }}</div>
             <small class="text-secondary">Ujian dibuat</small>
         </div>
     </div>

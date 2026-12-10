@@ -35,7 +35,7 @@
             font-weight: 700;
             color: #2563eb;
             margin-bottom: 40px;
-            padding-left: 35px;
+            padding-left: 20px;
         }
 
         .menu-title {
@@ -162,7 +162,9 @@
 </head>
 <body>
     <aside class="sidebar">
-        <div class="brand">Exampora</div>
+        <div class="brand">
+            <i class="bi bi-mortarboard-fill"></i> Exampora
+        </div>
         <div class="menu-title">- MAIN MENU -</div>
 
         <a href="{{ route('guru.dashboard') }}" class="menu-link {{ request()->routeIs('guru.dashboard') ? 'active' : '' }}">
@@ -174,7 +176,7 @@
         <form action="{{ route('logout') }}" method="POST">
             @csrf
             <button type="submit" class="menu-logout border-0 w-100 text-start">
-                <i class="bi bi-box arrow-right me-2"></i>Logout
+                <i class="bi bi-box-arrow-left me-2"></i>Logout
             </button>
         </form>
     </aside>

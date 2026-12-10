@@ -77,4 +77,18 @@ class GuruUjianController extends Controller
          ]);
     return redirect()->route('guru.ujian.index')->with('success', 'Ujian berhasil diperbarui!');
     }
+
+    public function publish($id) {
+        $ujian = Ujian::where('guru_id', auth()->id())->findOrFail($id);
+        $ujian->update([
+            'status' => 'published',
+        ]);
+        return redirect()->route('guru.ujian.index')->with('success', 'Ujian berhasil diterbitkan!');
+    }
+
+    public function destroy($id) {
+        $ujian = Ujian::where('guru_id', auth()->id())->findOrFail($id);       
+        $ujian->delete();
+        return redirect()->route('guru.ujian.index', $ujian->id)->with('success', 'Ujian berhasil dihapus!');
+    }
 }

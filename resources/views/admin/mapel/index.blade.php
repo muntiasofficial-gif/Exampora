@@ -26,7 +26,7 @@
             <h4 class="fw-bold mb-1">Mata Pelajaran</h4>
             <p class="text-muted mb-0">Kelola mata pelajaran yang tersedia di Exampora.</p>
         </div>
-        @if (session('success'))
+        {{-- @if (session('success'))
             <div id="success-alert" class="alert alert-success alert-dismissible fade show mb-0 ms-auto"
             role="alert" style="width: 460px; max-width: 100%;">
         <i class="bi bi-check-circle-fill me-2"></i>
@@ -41,7 +41,7 @@
             }
             }, 3000);
         </script>                   
-        @endif
+        @endif --}}
     </div>
     <div class="card border-0 shadow-sm" style="border-radius: 15px;">
         <div class="card-body p-4">

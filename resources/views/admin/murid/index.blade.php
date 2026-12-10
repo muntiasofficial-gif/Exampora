@@ -9,7 +9,7 @@
         Kelola data murid yang terdaftar di sistem Exampora.
     </p>
     </div>
-    @if (session('success'))
+    {{-- @if (session('success'))
             <div id="success-alert" class="alert alert-success alert-dismissible fade show mb-0 ms-auto"
             role="alert" style="width: 460px; max-width: 100%;">
         <i class="bi bi-check-circle-fill me-2"></i>
@@ -24,7 +24,7 @@
             }
             }, 3000);
         </script>                   
-        @endif
+        @endif --}}
 </div>
 <div class="card border-0 shadow-sm" style="border-radius: 13px;">
     <div class="card-body p-4">
@@ -44,8 +44,9 @@
                         <th>No</th>
                         <th>Nama</th>
                         <th>Email</th>
+                        <th>Kelas</th>
                         <th>Tanggal Terdaftar</th>
-                        <th>Aksi</th>
+                        <th class="text-center">Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -56,10 +57,11 @@
                                 {{ $item->name }}
                             </td>
                             <td>{{ $item->email }}</td>
+                            <td>{{ $item->kelas->tingkat ?? '' }} {{ $item->kelas->nama_kelas ?? '-' }}</td>
                             <td>
                                 {{ $item->created_at->format('d-m-Y') }}
                             </td>
-                            <td>
+                            <td class="text-center">
                                 <a href="{{ route('admin.murid.edit', $item->id) }}"
                                     class="btn btn-warning btn-sm">
                                     <i class="bi bi-pencil-square"></i>

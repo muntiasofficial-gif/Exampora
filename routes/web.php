@@ -9,6 +9,10 @@ use App\Http\Controllers\KelasController;
 use App\Http\Controllers\MataPelajaranController;
 use App\Http\Controllers\UjianController;
 use App\Http\Controllers\GuruUjianController;
+use App\Http\Controllers\GuruSoalController;
+use App\Http\Controllers\GuruDashboardController;
+use App\Http\Controllers\MuridDashboardController;
+use App\Http\Controllers\MuridUjianController;
 
 Route::get('/', function () {
     return redirect()->route('login');
@@ -83,9 +87,8 @@ Route::get('/admin/ujian', [UjianController::class, 'index'])
 Route::get('/admin/mapel', [MataPelajaranController::class, 'index'])
 ->name('admin.mapel.index')->middleware(['auth', 'role:admin']);
 
-Route::get('/guru/dashboard', function () {
-    return view('guru.dashboard');
-})->name('guru.dashboard')->middleware(['auth', 'role:guru']);
+Route::get('/guru/dashboard', [GuruDashboardController::class, 'index'])
+->name('guru.dashboard')->middleware(['auth', 'role:guru']);
 Route::get('/guru/ujian', [GuruUjianController::class, 'index'])
 ->name('guru.ujian.index')->middleware(['auth', 'role:guru']);
 Route::get('/guru/ujian/create', [GuruUjianController::class, 'create'])
@@ -96,7 +99,36 @@ Route::post('/guru/ujian', [GuruUjianController::class, 'store'])
 ->name('guru.ujian.store')->middleware(['auth', 'role:guru']);
 Route::put('/guru/ujian/{id}', [GuruUjianController::class, 'update'])
 ->name('guru.ujian.update')->middleware(['auth', 'role:guru']);
+Route::get('/guru/ujian/{ujian_id}/soal', [GuruSoalController::class, 'index'])
+->name('guru.soal.index')->middleware(['auth', 'role:guru']);
+Route::get('/guru/ujian/{ujian_id}/soal/create', [GuruSoalController::class, 'create'])
+->name('guru.soal.create')->middleware(['auth', 'role:guru']);
+Route::post('/guru/ujian/{ujian_id}/soal', [GuruSoalController::class, 'store'])
+->name('guru.soal.store')->middleware(['auth', 'role:guru']);
+Route::get('/guru/ujian/{ujian_id}/soal/{soal_id}/edit', [GuruSoalController::class, 'edit'])
+->name('guru.soal.edit')->middleware(['auth', 'role:guru']);
+Route::put('/guru/ujian/{ujian_id}/soal/{soal_id}', [GuruSoalController::class, 'update'])
+->name('guru.soal.update')->middleware(['auth', 'role:guru']);
+Route::delete('/guru/ujian/{ujian_id}/soal/{soal_id}', [GuruSoalController::class, 'destroy'])
+->name('guru.soal.destroy')->middleware(['auth', 'role:guru']);
+Route::delete('/guru/ujian/{id}', [GuruUjianController::class, 'destroy'])
+->name('guru.ujian.destroy')->middleware(['auth', 'role:guru']);
+Route::post('/guru/ujian/{id}/publish', [GuruUjianController::class, 'publish'])
+->name('guru.ujian.publish')->middleware(['auth', 'role:guru']);
 
-Route::get('/murid/dashboard', function () {
-    return view('murid.dashboard');
-})->name('murid.dashboard')->middleware(['auth', 'role:murid']);
+Route::get('/murid/dashboard', [MuridDashboardController::class, 'index'])
+->name('murid.dashboard')->middleware(['auth', 'role:murid']);
+Route::get('/ujian', [MuridUjianController::class, 'index'])
+->name('ujian.index')->middleware(['auth', 'role:murid']);
+Route::get('/ujian/{id}/mulai', [MuridUjianController::class, 'mulai'])
+->name('ujian.mulai')->middleware(['auth', 'role:murid']);
+Route::post('/murid/ujian/{id}/jawaban', [MuridUjianController::class, 'simpanJawaban'])
+->name('murid.ujian.jawaban')->middleware(['auth', 'role:murid']);
+Route::post('/murid/ujian/{id}/selesaikan', [MuridUjianController::class, 'selesaikan'])
+->name('murid.ujian.selesaikan')->middleware(['auth', 'role:murid']);
+Route::get('/murid/ujian', [MuridUjianController::class, 'index'])
+->name('murid.ujian.index')->middleware(['auth', 'role:murid']);
+Route::get('/murid/ujian/{id}/mulai', [MuridUjianController::class, 'mulai'])
+->name('murid.ujian.mulai')->middleware(['auth', 'role:murid']);
+Route::get('/murid/ujian/hasil/{id}', [MuridUjianController::class, 'hasil'])
+->name('murid.ujian.hasil')->middleware(['auth', 'role:murid']);

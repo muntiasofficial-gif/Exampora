@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\HasilUjian;
 
 class Ujian extends Model
 {
@@ -29,5 +30,13 @@ class Ujian extends Model
 
     public function guru () {
         return $this->belongsTo(User::class, 'guru_id');
+    }
+
+    public function soals() {
+        return $this->hasMany(Soal::class, 'ujian_id');
+    } 
+
+    public function hasilUjians() {
+        return $this->hasMany(HasilUjian::class, 'ujian_id');
     }
 }

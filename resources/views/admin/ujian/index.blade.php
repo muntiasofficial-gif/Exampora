@@ -30,8 +30,10 @@
                             <td>{{ $key + 1 }}</td>
                             <td>{{ $item->nama_ujian }}</td>
                             <td>{{ $item->mataPelajaran->nama_mapel ?? '-' }}</td>
+                            <td>{{ $item->kelas->nama_kelas ?? '-' }}</td>
                             <td>{{ $item->guru->name ?? '-' }}</td>
                             <td>{{ date('d-m-Y H:i', strtotime($item->waktu_mulai)) }}</td>
+                            <td>{{ $item->durasi }} menit</td>
                             <td>{{ ucfirst($item->status) }}</td>
                         </tr>
                     @empty
