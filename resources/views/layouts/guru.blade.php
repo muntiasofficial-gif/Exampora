@@ -33,14 +33,14 @@
         .brand {
             font-size: 25px;
             font-weight: 700;
-            color: #2563eb;
+            color: #198754;
             margin-bottom: 40px;
             padding-left: 20px;
         }
 
         .menu-title {
             font-size: 11px;
-            color: #2563eb;
+            color: #198754;
             margin: 20px 12px 10px;
             font-weight: 600;
         }
@@ -56,13 +56,13 @@
         }
 
         .menu-link.active {
-            background: #2563eb;
+            background: #198754;
             color: white;
         }
 
         .menu-link:hover {
-            background: #eff6ff;
-            color: #2563eb;
+            background: #d1e7dd;
+            color: #157347;
         }
 
         .menu-logout:hover {
@@ -125,7 +125,7 @@
         }
 
         @keyframes .notificationSlide {
-            form {
+            from {
                 opacity: 0;
                 transform: translateY(-12px);
             }
@@ -157,6 +157,41 @@
                 padding: 15px;
             }
         }
+
+         .btn-primary {
+            background-color: #198754;
+            border-color: #198754;
+        }
+
+        .btn-primary:hover, .btn-primary:focus {
+            background-color: #157347;
+            border-color: #146c43;
+        }
+
+        .btn-outline-primary {
+            color: #198754;
+            border-color: #198754;
+        }
+
+        .btn-outline-primary:hover {
+            background-color: #198754;
+            border-color: #198754;
+            color: white;
+        }
+
+        a {
+            --bs-link-color: #198754;
+            --bs-link-hover-color: #157347;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #75b798;
+            box-shadow: 0 0 0 0.25rem rgba(25, 135, 84, 0.15);
+        }
+
+        .badge.bg-primary {
+            background-color: #198754 !important;
+        }
 </style>
 @yield('styles')
 </head>
@@ -168,7 +203,7 @@
         <div class="menu-title">- MAIN MENU -</div>
 
         <a href="{{ route('guru.dashboard') }}" class="menu-link {{ request()->routeIs('guru.dashboard') ? 'active' : '' }}">
-            <i class="bi bi-grid me-2"></i>Dashboard</a>
+            <i class="bi bi-house-door-fill me-2"></i>Dashboard</a>
         <a href="{{ route('guru.ujian.index') }}" class="menu-link {{ request()->routeIs('guru.ujian.*') ? 'active' : '' }}">
             <i class="bi bi-file-earmark-text me-2"></i>Ujian Saya</a>
 

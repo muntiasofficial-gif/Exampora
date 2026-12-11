@@ -31,7 +31,7 @@
         }
 
         .brand {
-            color: #2536eb;
+            color: #198754;
             font-size: 30px;
             text-align: center;
         }
@@ -55,7 +55,7 @@
         }
 
         .btn-login {
-            background: #2536eb;
+            background: #198754;
             color: white;
             padding: 12px;
             border-radius: 9px;
@@ -65,8 +65,13 @@
         }
 
         .btn-login:hover {
-            background: #1d4ed8;
+            background: #157347;
             color: white;
+        }
+
+        .form-control:focus {
+            border-color: #75b798;
+            box-shadow: 0 0 0 0.25rem rgba(0, 0, 0, 0.15);
         }
 
         .footer-text {
@@ -90,12 +95,12 @@
             <form action="{{ route('login.process') }}" method="POST">
                 @csrf
                 <div class="mb-3">
-                    <label class="form-label" for="">Email</label>
-                    <input type="email" name="email" class="form-control" placeholder="Masukan email" value="{{ old('email') }}" required>
+                    <label class="form-label" for="email">Email</label>
+                    <input type="email" name="email" id="email" class="form-control" placeholder="Masukan email" value="{{ old('email') }}" required>
                 </div>
                 <div class="mb-4">
-                    <label class="form-label" for="">Password</label>
-                    <input type="password" name="password" class="form-control" placeholder="Masukan password" required>
+                    <label class="form-label" for="password">Password</label>
+                    <input type="password" id="password" name="password" class="form-control" placeholder="Masukan password" required>
                 </div>
                 <button type="submit" class="btn-login">Login</button>
             </form>

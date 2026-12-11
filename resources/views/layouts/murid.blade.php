@@ -38,7 +38,7 @@
     .sidebar-brand {
         font-size: 23px;
         font-weight: 800;
-        color: #2563eb;
+        color: #198754;
         margin-bottom: 40px;
         padding-left: 12px;
     }
@@ -55,13 +55,13 @@
     }
 
     .sidebar-link:hover {
-        background: #eff6ff;
-        color: #2563eb;
+        background: #d1e7dd;
+        color: #157347;
     }
 
     .sidebar-link.active {
-        background: #2563eb;
-        color: #eff6ff;
+        background: #198754;
+        color: #ffffff;
     }
 
     .main-content {
@@ -99,7 +99,7 @@
 
 
     @keyframes muridNotifIn {
-            form {
+            from {
                 opacity: 0;
                 transform: translateX(30px);
             }
@@ -118,6 +118,41 @@
                 max-width: none;
             }
         }
+
+         .btn-primary {
+            background-color: #198754;
+            border-color: #198754;
+        }
+
+        .btn-primary:hover, .btn-primary:focus {
+            background-color: #157347;
+            border-color: #146c43;
+        }
+
+        .btn-outline-primary {
+            color: #198754;
+            border-color: #198754;
+        }
+
+        .btn-outline-primary:hover {
+            background-color: #198754;
+            border-color: #198754;
+            color: white;
+        }
+
+        a {
+            --bs-link-color: #198754;
+            --bs-link-hover-color: #157347;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #75b798;
+            box-shadow: 0 0 0 0.25rem rgba(25, 135, 84, 0.15);
+        }
+
+        .badge.bg-primary {
+            background-color: #198754 !important;
+        }
 </style>
 </head>
 <body>
@@ -126,7 +161,7 @@
             <i class="bi bi-mortarboard-fill"></i> Exampora
         </div>
         <a href="{{ route('murid.dashboard') }}" class="sidebar-link {{ request()->routeIs('murid.dashboard') ? 'active' : '' }}">
-            <i class="bi bi-grid-fill"></i> Dashboard
+            <i class="bi bi-house-door-fill "></i> Dashboard
         </a>
         <a href="{{ route('murid.ujian.index') }}" class="sidebar-link {{ request()->routeIs('murid.ujian.*') ? 'active' : '' }}">
             <i class="bi bi-journal-text"></i>

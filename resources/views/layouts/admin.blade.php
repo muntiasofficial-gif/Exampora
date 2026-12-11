@@ -32,14 +32,14 @@
         .brand {
             font-size: 25px;
             font-weight: 700;
-            color: #2563eb;
+            color: #198754;
             margin-bottom: 40px;
             padding-left: 20px;
         }
 
         .menu-title {
             font-size: 11px;
-            color: #2563eb;
+            color: #198754;
             margin: 20px 12px 10px;
             font-weight: 600;
         }
@@ -55,13 +55,13 @@
         }
 
         .menu-link.active {
-            background: #2563eb;
+            background: #198754;
             color: white;
         }
 
         .menu-link:hover {
-            background: #eff6ff;
-            color: #2563eb;
+            background: #d1e7dd;
+            color: #157347;
         }
 
         .menu-logout:hover {
@@ -134,7 +134,7 @@
         }
 
         @keyframes .notificationSlide {
-            form {
+            from {
                 opacity: 0;
                 transform: translateY(-12px);
             }
@@ -166,6 +166,41 @@
                 padding: 15px;
             }
         }
+
+        .btn-primary {
+            background-color: #198754;
+            border-color: #198754;
+        }
+
+        .btn-primary:hover, .btn-primary:focus {
+            background-color: #157347;
+            border-color: #146c43;
+        }
+
+        .btn-outline-primary {
+            color: #198754;
+            border-color: #198754;
+        }
+
+        .btn-outline-primary:hover {
+            background-color: #198754;
+            border-color: #198754;
+            color: white;
+        }
+
+        a {
+            --bs-link-color: #198754;
+            --bs-link-hover-color: #157347;
+        }
+
+        .form-control:focus, .form-select:focus {
+            border-color: #75b798;
+            box-shadow: 0 0 0 0.25rem rgba(25, 135, 84, 0.15);
+        }
+
+        .badge.bg-primary {
+            background-color: #198754 !important;
+        }
     </style>
     @yield('styles')
 </head>
@@ -176,24 +211,27 @@
         <div class="menu-title">- MAIN MENU -</div>
         <a href="{{ route('admin.dashboard') }}"
            class="menu-link {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
-            Dashboard
+           <i class="bi bi-house-door-fill me-2"></i> Dashboard
         </a>
         <a href="{{ route('admin.guru.index') }}"
            class="menu-link {{ request()->routeIs('admin.guru.*') ? 'active' : '' }}">
-            Manajemen Guru
+           <i class="bi bi-person-workspace me-2"></i> Manajemen Guru
         </a>
         <a href="{{ route('admin.murid.index') }}" 
-           class="menu-link {{ request()->routeIs('admin.murid.*') ? 'active' : '' }}">Manajemen Murid</a>
+           class="menu-link {{ request()->routeIs('admin.murid.*') ? 'active' : '' }}">
+           <i class="bi bi-people me-2"></i> Manajemen Murid</a>
         <a href="{{ route('admin.kelas.index') }}" 
-           class="menu-link {{ request()->routeIs('admin.kelas.*') ? 'active' : '' }}">Data Kelas</a>
+           class="menu-link {{ request()->routeIs('admin.kelas.*') ? 'active' : '' }}">
+           <i class="bi bi-door-open me-2"></i> Data Kelas</a>
         <a href="{{ route('admin.mapel.index') }}" 
-            class="menu-link {{ request()->routeIs('admin.mapel.*') ? 'active' : '' }}">Mata Pelajaran</a>
+            class="menu-link {{ request()->routeIs('admin.mapel.*') ? 'active' : '' }}">
+            <i class="bi bi-book me-2"></i> Mata Pelajaran</a>
         <a href="{{ route('admin.ujian.index') }}" 
             class="menu-link {{ request()->routeIs('admin.ujian.*') ? 'active' : '' }}">
-            <i class="bi bi-file-earmark-text me-2"></i>Data Ujian</a>
-        <div class="menu-title">- AKADEMIK -</div>
+            <i class="bi bi-file-earmark-text me-2"></i> Data Ujian</a>
+        {{-- <div class="menu-title">- AKADEMIK -</div>
         <a href="#" class="menu-link">Data Ujian</a>
-        <a href="#" class="menu-link">Hasil Ujian</a>
+        <a href="#" class="menu-link">Hasil Ujian</a> --}}
         <div class="menu-title">- ACCOUNT -</div>
         <form action="{{ route('logout') }}" method="POST">
             @csrf
