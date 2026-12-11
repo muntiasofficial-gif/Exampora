@@ -1,5 +1,11 @@
 @extends('layouts.murid')
 @section('content')
+<div class="alert alert-warning d-flex justify-content-between align-items-center mb-4">
+    <span class="fw-semibold">
+        <i class="bi bi-clock me-2"></i> Sisa Hidupmu!
+    </span>
+    <span id="timerUjian" class="fw-bold fs-4">Memuat...</span>
+</div>
 <div class="container-fluid">
     <form action="{{ route('murid.ujian.jawaban', $ujian->id) }}" method="POST">
     @csrf
@@ -51,6 +57,7 @@
         </button>
     </div>
     </form>
+    
     <div class="text-end mb-4">
         <button type="button" class="btn btn-success px-4"
         data-bs-toggle="modal" data-bs-target="#selesaikanUjianModal">
@@ -75,4 +82,37 @@
         </div>
     </div>
 </div>
+<form id="formWaktuHabis" action="{{ route('murid.ujian.selesaikan', $ujian->id) }}" method="POST" class="d-none">
+        @csrf
+</form>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const timer = document.getElementById('timerUjian');
+        const formWaktuHabis = document.getElementById('formWaktuHabis');
+        let sisaWaktu = {{ max(0, now()->diffInSeconds($batasWaktu, false)) }};
+        function updateTimer() {
+            if (sisaWaktu <= 0) {
+                timer.textContent = '00:00';
+                timer.classList.add('text-danger');
+                formWaktuHabis.submit();
+                return;
+            }
+        const menit = Math.floor(sisaWaktu / 60);
+        const detik = sisaWaktu % 60;
+        timer.textContent = String(menit).padStart(2, '0') + ':' + String(detik).padStart(2, '0');
+        if (sisaWaktu <= 30) {
+            timer.classList.add('text-danger');
+        }
+        sisaWaktu--;
+        }
+        updateTimer();
+        const intervalTimer = setInterval(function() {
+            if (sisaWaktu < 0) {
+                clearInterval(intervalTimer);
+                return;
+            }
+            updateTimer();
+        }, 1000);
+    });
+</script>
 @endsection
